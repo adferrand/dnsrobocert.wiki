@@ -31,19 +31,22 @@ So we will have a very well structured data representation, able to cover advanc
 ### Configuration file: `config.yml`
 
 The YAML file is composed at its top level of 4 keys:
-* `core`: contains any configuration for the core process, like which email to use for the LetsEncrypt account
+* `acme`: contains any configuration for the LetsEncrypt SSL issue process, like which email to use for the LetsEncrypt account
 * `api`: contains any configuration for the API process, like API authentication
 * `profiles`: defines the DNS provider profiles. For each of them, we need a profile name, the DNS provider to use, and every Lexicon provider options (including authentication) to use when connecting to the DNS API.
 * `certificates`: contains the certificate definition. So everything from the current `domains.conf` (CN, SANs, autorestart, autocmd), and of course a DNS provider profile to use for this certificate
 
 An example of YAML config file:
 ```
-core:
-  acme_email_account: "nemo@example.com"
+acme:
+  email_account: "nemo@example.com"
+  staging: false
+  api_version: 2
 
 api:
-  user: "user"
-  passwd: "passwd"
+  signing_key: "2TwPt77JjehSZC2a49ODvW22qWFy3jpX"
+  credentials:
+    - my_user: "$2a$04$ZJ75.sx7/3.K7Wg19pmIqeR2OcUh1sFAs/RBvm.AY49hM5A5OvdFa"
 
 profiles:
   - name: "my-profile1"
