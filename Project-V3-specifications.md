@@ -24,7 +24,12 @@ Three components: the core process, the API process, and the file configuration.
 
 We keep the approach where the configuration file content modification orchestrates everything: the core process watches the YAML file and makes any certificate manipulation when needed. The API/UI process can read and write the YAML file, which will trigger the core process.
 
-So we will have a very well structured data representation, able to cover advanced needs, a strong programming language for complex processes, and we add an API and UI.
+So we will have a very well structured data representation, able to cover advanced needs, a strong programming language for complex processes.
+
+For the new functionalities themselves:
+* the ability to define a specific DNS provider configuration for each certificate
+* a REST API to orchestrate everything through HTTP
+* a web UI to consume this API.
 
 ## Technical specifications
 
@@ -124,3 +129,7 @@ Relevant routes are the following:
 ### Web process (UI part)
 
 The UI is served by the Web process to the root context (`/`). It consists into a single page application coded with the Javascript framework Vue.js, and interfaces are constructed by Pure.css. The application consumes all the API routes available.
+
+### Documentation
+
+The `README.md` becomes ridiculously too long. It is not good for readability. So `README.md` will keep the list of functionalities, use interest, quick start and contributing. Everything else will be constructed as a real documentation in the project wiki. Of course, a complete `config.yml` reference is needed.
