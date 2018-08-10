@@ -75,3 +75,13 @@ certificates:
       - containers: ["my-container3", "my-container4"]
       - cmd: "/refresh.sh"
 ```
+
+### Core process
+
+The core process is responsible to watch `config.yml`, orchestrate certbot with lexicon to generate/renew certificates, and provide hooks to certbot to apply advanced behavior like autorestart and autocmd. 
+
+It is coded in python, and use following python libraries:
+- watchdog to watch `config.yml` changes
+- pyyaml to load `config.yml` content when needed.
+
+The configuration file is not used directly. We use a running copy, and copy is done after reading and validating the original configuration file. It allows to avoid to use invalid config file, to provide a locking mechanism (modifying the config without applying it immediately) and to ensure consistency between the different hooks. 
