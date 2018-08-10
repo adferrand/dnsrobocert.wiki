@@ -30,7 +30,7 @@ Before talking about the new design, let's talk about the new functionalities th
 
 So after considering the flaws of current V2, what will be use in V3 ?
 
-Three components: the core process, the API process, and the file configuration. So first, no environment variable anymore, everything is defined in the file configuration. Secondly, for the file configuration, a public and well-known human readable and structured format: YAML. Thirdly about processes, we code at most in python: it is a programming language suitable both for scripts, which is needed for the core process, and for applications, what is necessary to code an API and a UI.
+Three components: the core process, the API process, and the file configuration. So first, no environment variable anymore, everything is defined in the file configuration. Secondly, for the file configuration, we choose the public and well-known human readable and structured format: YAML. Thirdly about processes, we code at most in python: it is a programming language suitable both for scripts, which is needed for the core process, and for applications, what is necessary to code an API and a UI.
 
 We keep the approach where the configuration file content modification orchestrates everything: the core process watches the YAML file and makes any certificate manipulation when needed. The API/UI process can read and write the YAML file, which will trigger the core process.
 
