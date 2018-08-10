@@ -63,7 +63,8 @@ certificates:
     san: ["test1.example1.com", "test2.example1.com"]
     profile: "my-profile1"
     pfx_export: true
-    autorestart_containers: ["my-container1", "my-container2"]
+    autorestart
+      - containers: ["my-container1", "my-container2"]
 
   - domain: "*.example2.com"
     san: ["example2.com"]
