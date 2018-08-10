@@ -1,3 +1,3 @@
-# Limitations on V2
+## Limitations on V2
 
-# Global principles
+## Global principles
