@@ -62,10 +62,15 @@ certificates:
   - domain: "test.example1.com"
     san: ["test1.example1.com", "test2.example1.com"]
     profile: "my-profile1"
+    pfx_export: true
+    autorestart_containers: ["my-container1", "my-container2"]
 
   - domain: "*.example2.com"
-    san:
-      - example2.com
+    san: ["example2.com"]
     profile: "my-profile2"
-    file_mode
+    files_mode: 0644
+    dirs_mode: 0755
+    autocmd:
+      - containers: ["my-container3", "my-container4"]
+      - cmd: "/refresh.sh"
 ```
