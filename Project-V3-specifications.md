@@ -46,7 +46,8 @@ acme:
 api:
   signing_key: "2TwPt77JjehSZC2a49ODvW22qWFy3jpX"
   credentials:
-    - my_user: "$2a$04$ZJ75.sx7/3.K7Wg19pmIqeR2OcUh1sFAs/RBvm.AY49hM5A5OvdFa"
+    - userone: "$2a$04$ZJ75.sx7/3.K7Wg19pmIqeR2OcUh1sFAs/RBvm.AY49hM5A5OvdFa"
+    - usertwo: "$2a$04$tYuI37h62Kk.KYDKhLUKQOVxTeDBFRLAB2cxRPpGMJPAqR.nEdkMe"
 
 profiles:
   - name: "my-profile1"
@@ -66,7 +67,7 @@ certificates:
     san: ["test1.example1.com", "test2.example1.com"]
     profile: "my-profile1"
     pfx_export: true
-    autorestart
+    autorestart:
       - containers: ["my-container1", "my-container2"]
 
   - domain: "*.example2.com"
