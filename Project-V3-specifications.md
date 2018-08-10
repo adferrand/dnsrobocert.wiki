@@ -37,3 +37,35 @@ The YAML file is composed at its top level of 4 keys:
 * `certificates`: contains the certificate definition. So everything from the current `domains.conf` (CN, SANs, autorestart, autocmd), and of course a DNS provider profile to use for this certificate
 
 An example of YAML config file:
+```
+core:
+  acme_email_account: "nemo@example.com"
+
+api:
+  user: "user"
+  passwd: "passwd"
+
+profiles:
+  - name: "my-profile1"
+    provider: "cloudflare"
+    provider_options:
+      - auth_key: "key"
+      - auth_secret: "secret"
+
+  - name: "my-profile2"
+    provider: "gandi"
+    provider_options:
+      - api_protocol: "rest"
+      - auth_token: "token"
+
+certificates:
+  - domain: "test.example1.com"
+    san: ["test1.example1.com", "test2.example1.com"]
+    profile: "my-profile1"
+
+  - domain: "*.example2.com"
+    san:
+      - example2.com
+    profile: "my-profile2"
+    file_mode
+```
