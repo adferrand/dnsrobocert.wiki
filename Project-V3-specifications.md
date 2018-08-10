@@ -111,6 +111,17 @@ Lets talk first about authentication. We are in a very classic approach in the R
 All the API, except the authentication process, requires a valid JWT.
 
 Relevant routes are the following:
-* /api/v1/acme: retrieve the acme configuration (GET) or update the acme configuration (POST)
-* /api/v1/api: retrieve the api configuration (GET) or update the acme configuration (POST), but credentials is read-only here
-* /api/v1/api/credentials: retrieve the api credentials (GET)
+* `/api/v1/validate`: check if the current configuration is valid (GET)
+* `/api/v1/acme`: retrieve the acme configuration (GET) or update the acme configuration (POST)
+* `/api/v1/api`: retrieve the api configuration (GET) or update the acme configuration (POST), but credentials is read-only here
+* `/api/v1/api/credentials`: retrieve the api credentials (GET) or create a new credential (POST)
+* `/api/v1/api/credentials/<user>`: retrieve the api credentials for a specific user (GET), edit it (POST) or delete it (DELETE)
+* `/api/v1/profiles`: retrieve the DNS profiles (GET) or create a new profile (POST)
+* `/api/v1/profiles/<name>`: retrieve the DNS profile for a specific name (GET), edit it (POST) or delete it (DELETE)
+* `/api/v1/certificates`: retrieve the certificate declarations (GET)
+* `/api/v1/certificates/<cn>`: retrieve the certificate declaration for a specific cn (GET), edit it (POST), force renew it (PATCH) or revoke and delete it (DELETE)
+
+### Web process (UI part)
+
+The UI is served by the Web process to the root context (`/`). It consists into a single page application coded with the Javascript framework Vue.js, and interfaces are constructed by Pure.css. The application consumes all the API routes available.
+* `/api/v1/
