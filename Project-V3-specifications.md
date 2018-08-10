@@ -89,3 +89,28 @@ It is coded in python, and use following python libraries:
 - pyyaml to load `config.yml` content when needed.
 
 The configuration file is not used directly. We use a running copy, and copy is done after reading and validating the original configuration file. It allows to avoid to use invalid config file, to provide a locking mechanism (modifying the config without applying it immediately) and to ensure consistency between the different hooks. 
+
+Certbot, although it is a python project, is not designed to be used as a library. So we need to rely on os calls from the core process python script (what a shame ...). For Lexicon, it could be used as a library, but not with Certbot, which does not include a generic Lexicon authenticator yet. So here again, explicit python scripts for the creation/renew hooks, and Lexicon will be used as a library from there.
+
+Apart that, all the logic currently included in the shell scripts will be translated into python scripts. However, as said before, we do not rely anymore on any environment variables, only to the `config.yml`, so there will be a convenient object model representation of this file into the python memory to be used everywhere it is needed.
+
+### Web process (Technologies)
+
+To handle all HTTP request to the API, and to serve the Web UI, the server side is coded in python, and will be composed as a Flask application. Relevant Flask plugin will be added to handle the API authentication process. The Flask application will also need watchdog to watch `config.yml`, and reconfigure itself when it changes.
+
+### Web process (REST API specifications)
+
+A classical REST API is constructed to make any manipulation possible directly on `config.yml` available also through the API. Entrypoint is `/api/v1`
+
+Lets talk first about authentication. We are in a very classic approach in the REST world, so the JWT approach will be used. It consists in defining, on the server side, a secret key to sign the JWT, and several pairs of user/passwd (bcrypt encrypted of course) to define the access to the authentication process.
+
+1) A given user send an authentication request by POST to /api/v1/auth/login with a payload containing the user and password
+2) It receives a JSON response containing the JWT at the key `token`
+3) Every further communications to the API are done by adding the token as HTTP header : `Authentication: Bearer <token>`
+
+All the API, except the authentication process, requires a valid JWT.
+
+Relevant routes are the following:
+* /api/v1/acme: retrieve the acme configuration (GET) or update the acme configuration (POST)
+* /api/v1/api: retrieve the api configuration (GET) or update the acme configuration (POST), but credentials is read-only here
+* /api/v1/api/credentials: retrieve the api credentials (GET)
