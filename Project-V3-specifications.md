@@ -124,4 +124,3 @@ Relevant routes are the following:
 ### Web process (UI part)
 
 The UI is served by the Web process to the root context (`/`). It consists into a single page application coded with the Javascript framework Vue.js, and interfaces are constructed by Pure.css. The application consumes all the API routes available.
-* `/api/v1/
