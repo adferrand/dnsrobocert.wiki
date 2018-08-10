@@ -16,20 +16,25 @@ In the Docker world, environment variables is a great way to define "embedded co
 **About outside world**
 So we have autorestart/autocmd functionalities to integrate the container in a global infrastructure. But in the scope of micro-services, orchestrated clusters like Kubernetes, Swarm on so on, services need to communicate, to they need an API. And preferably a REST API over HTTP. With the current architecture, it is insane to code a REST API with shell scripts. And what about an UI ?
 
-## Global principles
+## New functionalities
 
-So after considering the flaws of current V2, what is proposed in V3 ?
+Before talking about the new design, let's talk about the new functionalities this V3 will provide.
+
+* a configuration made in only one place, a new file `config.yml`, and no environment variable
+* the ability to define a specific DNS provider configuration for each certificate
+* in general, the ability to define a configuration specific to each certificate
+* a REST API to orchestrate everything through HTTP
+* a web UI to consume this API.
+
+## Design principles
+
+So after considering the flaws of current V2, what will be use in V3 ?
 
 Three components: the core process, the API process, and the file configuration. So first, no environment variable anymore, everything is defined in the file configuration. Secondly, for the file configuration, a public and well-known human readable and structured format: YAML. Thirdly about processes, we code at most in python: it is a programming language suitable both for scripts, which is needed for the core process, and for applications, what is necessary to code an API and a UI.
 
 We keep the approach where the configuration file content modification orchestrates everything: the core process watches the YAML file and makes any certificate manipulation when needed. The API/UI process can read and write the YAML file, which will trigger the core process.
 
 So we will have a very well structured data representation, able to cover advanced needs, a strong programming language for complex processes.
-
-For the new functionalities themselves:
-* the ability to define a specific DNS provider configuration for each certificate
-* a REST API to orchestrate everything through HTTP
-* a web UI to consume this API.
 
 ## Technical specifications
 
