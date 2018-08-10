@@ -135,6 +135,12 @@ Relevant routes are the following:
 
 The UI is served by the Web process to the root context (`/`). It consists into a single page application coded with the Javascript framework Vue.js, and interfaces are constructed by Pure.css. The application consumes all the API routes available.
 
-### Documentation
+## Documentation
 
 The `README.md` becomes ridiculously too long. It is not good for readability. So `README.md` will keep the list of functionalities, use interest, quick start and contributing. Everything else will be constructed as a real documentation in the project wiki. Of course, a complete `config.yml` reference is needed.
+
+## Automated convertion from V2 to V3
+
+V3 changes everything: an automated migration must be done to avoid users to rewrite all their configuration from scratch. As V3 covers every current functionalities, it can be done using the existing `domains.conf` and the defined environment variables.
+
+So the existence of `domains.conf` under `/etc/letsencrypt` triggers the migration process. The `config.yml` is generated, and `domains.conf` is moved to `domains.conf.back` with a comment at its top to inform the user that the migration has been done, and that this file and environment variables are not required anymore. A can also add a warning message in the docker log each time we see environment variables still present, or a reminder to remove the domains.conf.back.
