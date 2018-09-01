@@ -87,7 +87,7 @@ certificates:
     dirs_mode: 0755
     autocmd:
       - containers: ["my-container3", "my-container4"]
-      - cmd: "/refresh.sh"
+        cmd: "/refresh.sh"
 ```
 
 ### Core process
