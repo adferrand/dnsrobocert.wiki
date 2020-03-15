@@ -38,7 +38,7 @@ So we will have a very well structured data representation, able to cover advanc
 
 ## Technical specifications
 
-### Configuration file: `/etc/namedcrypt/config.yml`
+### Configuration file: `/etc/dnsrobocert/config.yml`
 
 The YAML file is composed at its top level of 4 keys:
 * `acme`: contains any configuration for the LetsEncrypt SSL issue process, like which email to use for the LetsEncrypt account
@@ -145,4 +145,6 @@ V3 changes everything: an automated migration must be done to avoid users to rew
 
 So the existence of `domains.conf` under `/etc/letsencrypt` triggers the migration process. The `config.yml` is generated, and `domains.conf` is moved to `domains.conf.back` with a comment at its top to inform the user that the migration has been done, and that this file and environment variables are not required anymore. We can also add a warning message in the docker log each time we see environment variables still present, or a reminder to remove the domains.conf.back.
 
-_NB: The name of the project `NamedCrypt` is also totally a work in progress. I am open to all propositions!`
+_NB1: The name of the project `NamedCrypt` is also totally a work in progress. I am open to all propositions!`
+
+_NB2: Finally, it will be `DNSroboCert`. Cheers!
